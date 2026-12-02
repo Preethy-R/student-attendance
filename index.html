@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Attendance Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Student Attendance Management</h1>
+    <p>Add students, mark attendance, view records and generate a report</p>
+  </header>
+
+  <nav>
+    <button class="tab active" data-tab="students">Students</button>
+    <button class="tab" data-tab="mark">Mark Attendance</button>
+    <button class="tab" data-tab="records">Records</button>
+    <button class="tab" data-tab="report">Report</button>
+  </nav>
+
+  <main>
+    <div id="message" role="alert" hidden></div>
+
+    <!-- 1. Add student -->
+    <section id="students" class="panel active">
+      <h2>Add Student</h2>
+      <form id="student-form">
+        <input id="regNo" placeholder="Register Number" required />
+        <input id="name" placeholder="Student Name" required />
+        <input id="className" placeholder="Class (e.g. II BCA)" required />
+        <button type="submit">Add Student</button>
+      </form>
+      <h2>Student List</h2>
+      <table>
+        <thead><tr><th>#</th><th>Reg No</th><th>Name</th><th>Class</th><th>Action</th></tr></thead>
+        <tbody id="student-body"></tbody>
+      </table>
+    </section>
+
+    <!-- 2. Mark attendance -->
+    <section id="mark" class="panel">
+      <h2>Mark Attendance</h2>
+      <label>Date: <input type="date" id="att-date" /></label>
+      <table>
+        <thead><tr><th>Reg No</th><th>Name</th><th>Present</th><th>Absent</th></tr></thead>
+        <tbody id="mark-body"></tbody>
+      </table>
+      <button id="all-present" type="button">Mark All Present</button>
+    </section>
+
+    <!-- 3. Display records -->
+    <section id="records" class="panel">
+      <h2>Attendance Records</h2>
+      <div id="records-wrap"></div>
+    </section>
+
+    <!-- 4 & 5. Percentage + report -->
+    <section id="report" class="panel">
+      <h2>Attendance Report</h2>
+      <div id="summary" class="summary"></div>
+      <table>
+        <thead>
+          <tr><th>Reg No</th><th>Name</th><th>Class</th><th>Present</th><th>Absent</th><th>Total</th><th>%</th><th>Status</th></tr>
+        </thead>
+        <tbody id="report-body"></tbody>
+      </table>
+      <div class="actions">
+        <button id="print-btn" type="button">Print Report</button>
+        <button id="csv-btn" type="button">Download CSV</button>
+      </div>
+      <p class="note">Minimum required attendance: 75%</p>
+    </section>
+  </main>
+
+  <footer>Mini Project - built with GitHub Copilot &amp; VS Code</footer>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

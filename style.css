@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f3f5f9; color: #1f2937; }
+header { background: #1e3a8a; color: #fff; padding: 20px; text-align: center; }
+header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+header p { margin: 0; opacity: .85; }
+nav { display: flex; justify-content: center; gap: 8px; padding: 12px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1); flex-wrap: wrap; }
+.tab { background: #e5e7eb; border: 0; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+.tab.active { background: #1e3a8a; color: #fff; }
+main { max-width: 900px; margin: 20px auto; padding: 0 12px; }
+.panel { display: none; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.panel.active { display: block; }
+h2 { margin-top: 0; color: #1e3a8a; }
+form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+input { padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+form input { flex: 1 1 160px; }
+button { background: #2563eb; color: #fff; border: 0; padding: 9px 16px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+button:hover { background: #1d4ed8; }
+button.danger { background: #dc2626; padding: 5px 10px; font-size: .85rem; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+th { background: #eff6ff; }
+td.p { color: #15803d; font-weight: 600; }
+td.a { color: #b91c1c; font-weight: 600; }
+.ok { color: #15803d; font-weight: 600; }
+.bad { color: #b91c1c; font-weight: 600; }
+.summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.summary div { flex: 1 1 140px; background: #eff6ff; border-radius: 8px; padding: 12px; text-align: center; }
+.summary b { display: block; font-size: 1.5rem; color: #1e3a8a; }
+.actions { display: flex; gap: 8px; }
+.note { color: #64748b; font-size: .9rem; }
+.scroll { overflow-x: auto; }
+#message { max-width: 900px; margin: 0 auto 12px; padding: 10px 14px; border-radius: 6px; }
+#message.error { background: #fee2e2; color: #991b1b; }
+#message.success { background: #dcfce7; color: #166534; }
+footer { text-align: center; padding: 20px; color: #64748b; font-size: .9rem; }
+
+@media print {
+  header, nav, footer, .actions, button, #message { display: none !important; }
+  .panel { display: none !important; }
+  #report { display: block !important; box-shadow: none; }
+  body { background: #fff; }
+}
